@@ -8,12 +8,12 @@ masthead, lead story, 11 featured stories, a world map with 24 datelines,
 Deterministic: stdlib + PIL only, no network, no clock, no randomness.
 Running it twice produces byte-identical PNG output.
 """
-import os
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "entry.png")
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "entry.png"
 
 W, H = 1024, 1024
 PAPER = (247, 243, 234)

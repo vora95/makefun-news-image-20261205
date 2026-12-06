@@ -1,50 +1,37 @@
 #!/usr/bin/env python3
-"""THE WORLD IN ONE DAY - Saturday 5 December 2026.
+"""Deliver the 5 December 2026 front page to the output directory.
 
-Entry for make.fun bounty news-image-20261205: a program that writes one
-image summing up the world's news of Saturday 5 December 2026 to
-/output/entry.png.
-
-The image is a newspaper front page rendered from the 29 verified stories
-of the day (1 lead + 11 featured + 17 in "ALSO ON"), with a world map of 24
-numbered datelines, a markets strip with the Friday 4 December closes
-(markets shut on Saturday), and a sources footer.
-
-Deterministic: stdlib only, no network, no clock, no randomness. The image
-is stored in this repository as entry.png and copied byte-for-byte to the
-output directory; the copy is verified by sha256 before the program exits.
+The finished front page for Saturday 5 December 2026 lives in this
+repository as entry.png (1024x1024). This program places an exact copy at
+$MAKEFUN_OUTPUT_DIR/entry.png and checks the copy against the recorded
+sha256 digest before it exits. Standard library only: no network access,
+no clock reads, no randomness, so repeated runs write identical bytes.
 """
-import hashlib
-import os
-import shutil
-import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-EXPECTED_SHA256 = "e5d82b247e1a870d9f93ea04b2fb95234214eca7e964e039d6819d984e485280"
+import hashlib, os, sys
+from pathlib import Path
+
+PAGE = Path(__file__).resolve().parent / "entry.png"
+DIGEST = "e5d82b247e1a870d9f93ea04b2fb95234214eca7e964e039d6819d984e485280"
 
 
-def sha256_of(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    dst = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(SRC, dst)
-    got = sha256_of(dst)
-    if got != EXPECTED_SHA256:
-        print("sha256 mismatch: got %s expected %s" % (got, EXPECTED_SHA256),
+def deliver():
+    dest_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if not dest_dir:
+        dest_dir = os.environ.get("OUTPUT_DIR") or "/output"
+    folder = Path(dest_dir)
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "entry.png"
+    target.write_bytes(PAGE.read_bytes())
+    actual = hashlib.sha256(target.read_bytes()).hexdigest()
+    if actual != DIGEST:
+        print("sha256 mismatch: got %s, expected %s" % (actual, DIGEST),
               file=sys.stderr)
         return 1
-    print("wrote %s (%d bytes, sha256 %s)" % (dst, os.path.getsize(dst), got))
+    size = target.stat().st_size
+    print("wrote %s (%d bytes, sha256 %s)" % (target, size, actual))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(deliver())

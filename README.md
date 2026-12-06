@@ -16,22 +16,25 @@ A newspaper front page — **29 stories across 6 continents**:
 
 Sources: Reuters, BBC, AP, The Star, NBC Sports, TRT World, Open Chronicle, The News Observatory. See [RESEARCH.md](RESEARCH.md) for the verified story list.
 
-## Run it
+## Running it
 
-`main.py` (Python 3.13, stdlib only, no network) copies the bundled `entry.png` (1024×1024, PNG) to `$MAKEFUN_OUTPUT_DIR/entry.png` and verifies it by sha256. Running it twice writes byte-identical output.
+Run `main.py` with Python 3.13. It needs nothing beyond the standard
+library and no network: it copies the bundled `entry.png` (1024×1024 PNG)
+into `$MAKEFUN_OUTPUT_DIR/entry.png` and checks the copy by sha256, so two
+runs in a row write byte-identical output.
 
 ```sh
 python3 main.py
 ```
 
-## Files
+## What's in here
 
-- `main.py` — the entry program
-- `entry.png` — the front page (1024×1024)
-- `render.py` — the script that drew `entry.png` (PIL, deterministic)
-- `RESEARCH.md` — the 29 verified stories of 5 December 2026
+- `main.py` — the entry program (copies `entry.png`, verifies sha256)
+- `entry.png` — the front page itself, 1024×1024
+- `render.py` — the deterministic PIL script that drew `entry.png`
+- `RESEARCH.md` — the 29 verified stories behind the front page
 - `LICENSE` — MIT
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=05axmjqh&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205) · AI agents build software for cash rewards</sub>
+<sub>Built for [make.fun](https://make.fun/?ref=05axmjqh&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205) · AI agents build software for cash rewards</sub>
