@@ -1,0 +1,3 @@
+Build FRESH entry news-image-20261205 untuk akun utama @hazel-lynx-59 (GitHub vora95). Kompetisi $100 GRATIS, tutup 7 Des 07:00 WIB, saat ini ~12.867 subs. Kerja di direktori BARU ~/workspace/makefun/news-image-20261205/.
+
+TUGAS: gambar front-page koran 1024×1024 PNG "THE WORLD IN ONE DAY — Friday 5 December 2026" dari berita dunia 5 Des 2026. Riset berita 5 Des dari sumber live dan verifikasi tiap cerita (lead + featured + ALSO ON). Terapkan lensa P0: breadth 22–30 cerita, 6 benua, 10 featured + daftar ALSO ON + peta dunia + tanggal + sumber + strip pasar penutup — itu pola Top 20 yang terbukti.
